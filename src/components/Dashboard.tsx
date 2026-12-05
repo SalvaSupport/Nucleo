@@ -11,7 +11,8 @@ import {
 import type { LucideIcon } from 'lucide-react'
 
 import { supabase } from '../lib/supabase'
-import Inventory from './Inventory'
+import Inventory from './inventory'
+import AtecAdmin from './AtecAdmin'
 
 type Page =
   | 'dashboard'
@@ -248,7 +249,9 @@ export default function Dashboard({ session }: { session: Session }) {
               text-sm text-red-200">{error}</p>
           )}
 
-          {page === 'inventario' ? (
+          {page === 'visitas' && isAdmin ? (
+            <AtecAdmin userId={session.user.id} />
+          ) : page === 'inventario' ? (
             roleLoading ? (
               <p className="text-mac-muted">
                 Verificando permisos...
